@@ -63,7 +63,7 @@ The operational modules merge and rank can takes two types of input and can gene
 
 ### Input files
 
-If used as a secondary module following filter/mask/merge/rank operations (`-with` argument), the intermediate result of the primary module should be offered apart from the results of KaMRaT index. This is a multi-row binary file, with each row containing:
+If used as a secondary module following filter/mask/merge/rank operations, the intermediate result of the primary module should be offered (`-with` argument) apart from the results of KaMRaT index. This is a multi-row binary file, with each row containing:
 - k-mer sequence or general feature name
 - feature's score value or representitive level value
 - number of merged k-mers
