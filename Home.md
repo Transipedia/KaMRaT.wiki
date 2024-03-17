@@ -8,10 +8,10 @@ Contents:
 
 1. Software Installation - installation instructions
 
-2. Input & Output Files Description - descriptions of input/output files for each operation
+2. Software Usage - usage instructions
 
-3. Software Usage - usage instructions
+3. Workflow Demos - example workflow demos
 
-4. Workflow Demos - example workflow demos
+4. Inplementation Details - source code organization and implementation details for the merge operation
 
-5. Inplementation Details - source code organization and implementation details for the merge operation
+5. Input & Output Files Format - descriptions of input/output files for each operation
