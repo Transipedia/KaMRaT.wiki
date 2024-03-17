@@ -1,5 +1,3 @@
-# 1. Software Installation
-
 ## Option 1 (highly recommended): use `apptainer`/`singularity`
 We provide a pre-built `Docker` image on [DockerHub](https://hub.docker.com/r/xuehl/kamrat) for immediate usage.
 
