@@ -11,14 +11,14 @@ src/
 │   ├── kamratMask.cpp           # MaskMain function          <=        |- Entry of mask module
 │   ├── kamratMerge.cpp          # MergeMain function         <=        |- Entry of merge module
 │   ├── kamratQuery.cpp          # QueryMain function         <=        |- Entry of query module
-│   ├── kamratRank.cpp           # RankMain function          <=        |- Entry of score module
+│   ├── kamratScore.cpp          # ScoreMain function         <=        |- Entry of score module
 ├── include
 │   ├── kamratFilter.hpp
 │   ├── kamratIndex.hpp
 │   ├── kamratMask.hpp
 │   ├── kamratMerge.hpp
 │   ├── kamratQuery.hpp
-│   ├── kamratRank.hpp
+│   ├── kamratScore.hpp
 ├── data_struct
 │   ├── contig_elem.cpp          # ContigElem object implementation, used in merge module
 │   ├── contig_elem.hpp          # ContigElem object declaration, used in merge module
@@ -34,7 +34,7 @@ src/
 │   ├── mask_runinfo.hpp         # mask helper and argument parsing functions
 │   ├── merge_runinfo.hpp        # merge helper and argument parsing functions
 │   ├── query_runinfo.hpp        # query helper and argument parsing functions
-│   └── rank_runinfo.hpp         # score helper and argument parsing functions
+│   └── score_runinfo.hpp        # score helper and argument parsing functions
 └── utils
     ├── FeatureStreamer.cpp      # FeatureStreamer class 
     ├── FeatureStreamer.hpp
