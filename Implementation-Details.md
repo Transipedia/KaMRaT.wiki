@@ -1,4 +1,4 @@
-## Organization of source code
+## 1. Organisation of source code
 The source code for highest-level entry of KaMRaT locates at `apps/kamrat.cpp`.
 
 Other source codes are findable within `src/` folder:
@@ -47,17 +47,14 @@ src/
     ├── vect_opera.cpp           # functions for dealing with vector operations (Pearson, Spearman, and MAC distances)
     └── vect_opera.hpp
 ```
-
-## KaMRaT merge implementation
+## 2. KaMRaT merge implementation
 `KaMRaT merge` inherits the idea in [`DE-kupl mergeTags`](https://github.com/Transipedia/dekupl-mergeTags), with a novel intervention step to improve extension correctness.  The procedure is:
-
 1. Scan the k-mers/contigs waiting to be merged and index both ends for each with the given prefix/suffix length.  This constructs a series of "knots" that binds k-mers/contigs with matched prefix/suffix overlap together (`MakeOverlapKnots` function);
 2. Scan the overlap knots, and merge the binded k-mers/contigs (`DoExtension` function) under certain conditions (see below);
 3. Iteratively do the previous two steps till no further extension can be made.
 
 These steps simplify *O(n^2)* k-mer/contig comparisons to several times of *O(n)* scanning.
-
-### `MakeOverlapKnots` Function
+### 2.1 `MakeOverlapKnots` Function
 The "overlap knot" is defined by an `uint64` code, computed from a character string of length `i_ovlp < k`.  During the merging process, each knot may attach 0 or 1 or multiple k-mers/contigs on either side.  The k-mers/contigs attached on the left are the "predecessors" of the knot, while those attached on the right are the "successors".  The predecessors and successors of the same knot are candidates of the final merging.
 
 To establish the overlap knot, each k-mer/contig waiting to be processed is scanned with the function `MakeOverlapKnots`.  This function indexes the leading and ending `i_ovlp (i_ovlp < k)` nucleotides (denoted as "prefix" and "suffix") by converting their character strings to uint64 codes (computed by the utility function `Seq2Int`).
@@ -83,7 +80,7 @@ When attaching the k-mer/contig to the knot:
     - if the knot has predecessor already, but no successor yet, attach the k-mer/contig as successor;
     - otherwise, attach the k-mer/contig according to its prefix, but this is not important since the knot will be marked as `has_ambiguity`.
 
-### `DoExtension` Function
+### 2.2 `DoExtension` Function
 The merging is done by scanning the established overlap knot list (Function `DoExtension`). The k-mers/contigs attached to a overlap knot can be merged if:
 - There has and only has one k-mer/contig on either side of the knot;
 - The k-mers/contigs bound on each side are not a same one (to avoid the case where a k-mer/contig has same prefix and suffix, and thus merged as a circle);

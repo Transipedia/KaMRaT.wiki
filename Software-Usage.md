@@ -1,37 +1,30 @@
-## General usage
-### Usage within container
+## 1. General Usage
+### 1.1 Usage within container
 We recommande using KaMRaT within `apptainer` (previous `singularity`) container:
-
 ``` bash
 apptainer exec -B /bind_src:/bind_des kamrat <CMD> [options] /path/from/{bind_des}/to/input/kmer/table 
     # <CMD> can be one of index, filter, mask, merge, score, query
     # replace "apptainer" to "singularity" when KaMRaT is built by singularity
 ```
 
-The `-B` option is to bind disk partitions to apptainer image, please check `apptainer` helper for details:
-
+The `-B` option is to bind disk partitions to `apptainer` image, please check `apptainer` helper for details:
 ```bash
 apptainer exec -h
 ```
-
-### Usage after building from source
+### 1.2 Usage after building from source
 If built from source, KaMRaT can be run by:
-
 ```bash
 /path/to/KaMRaT/kamrat/bin/in/app/directory <CMD> [options] /path/to/input/kmer/table 
     # <CMD> can be one of index, filter, mask, merge, score, query
 ```
-
-## Usage by operations
+## 2. Usage by Operations
 In the following sections, we present under the situation of using KaMRaT in `apptainer`.
 
 For two alternative situations:
 - to run KaMRaT within `singularity` container, please simply replace the keyword `apptainer` by `singularity`;
 - to run KaMRaT after building from source, please replace the leading `apptainer exec -B /bind_src:/bind_des` by the path to KaMRaT binary file (in the `app/` folder).
-
 ### KaMRaT helper
 KaMRaT's top-level helper is accessible by typing one of these commands:
-
 ``` bash
 apptainer exec kamrat
 apptainer exec kamrat -h
@@ -39,14 +32,12 @@ apptainer exec kamrat -help
 ```
 
 Helpers of each KaMRaT modules are accessible via one of these commands:
-
 ``` bash
 apptainer exec kamrat <CMD>
 apptainer exec kamrat <CMD> -h
 apptainer exec kamrat <CMD> -help
     # <CMD> can be one of index, filter, mask, merge, score, query
 ```
-
 ### KaMRaT index: index feature count table on disk
 ```text
 [USAGE]    kamrat index -intab STR -outdir STR [-klen INT -unstrand -nfbase INT]
@@ -59,7 +50,6 @@ apptainer exec kamrat <CMD> -help
            -unstrand      Unstranded mode, indexation with canonical k-mers
                               if present, indexation will be switched to k-mer mode
            -nfbase INT    Base for calculating normalization factor, not compatible with -nffile STR
-                              normCount_ij <- INT * rawCount_ij / sum_i{rawCount_ij}
                               if not provided, input counts will not be normalized
            -nffile STR    File for loading normalization factor, not compatible with -nfbase INT
                               a tab-separated row of normalization factors, same order as table header
@@ -67,7 +57,7 @@ apptainer exec kamrat <CMD> -help
 
 ### KaMRaT filter: filter feature by expression level
 ```text
-[USAGE]    kamrat filter -idxdir STR -design STR [-upmin INT1:INT2 -downmax INT1:INT2 -reverse -outpath STR -withcounts]
+[USAGE]    kamrat filter -idxdir STR -design STR [-upmin INT1:INT2 -downmax INT1:INT2 -reverse -outfmt STR -outpath STR -counts STR]
 
 [OPTION]    -h,-help              Print the helper
             -idxdir STR           Indexing folder by KaMRaT index, mandatory
@@ -83,27 +73,38 @@ apptainer exec kamrat <CMD> -help
             -downmax INT1:INT2    Down feature upper bound [inf:1, meaning no filter]
                                       output features counting <= INT1 in >= INT2 DOWN-samples
             -reverse              Reverse filter, to remove eligible features [false]
+			-outfmt STR           Output format, STR can be tab, fa, or bin [tab]
+									  tab will output the final count table, set by default
+									  fa will output a fasta file containing sequences without counts
+									  bin will output a binary file, to be taken by the -with option of other modules
             -outpath STR          Path to results after filter
                                       if not provided, output to screen
-            -withcounts           Output sample count vectors [false]
+            -counts STR           STR can be int or float [int]
+						              int will round the count values to nearest integers
+						              float will output the values in decimals
 ```
 
 ### KaMRaT mask: mask k-mers from matrix
 ```text
-[USAGE]    kamrat mask -idxdir STR -fasta STR [-reverse -outpath STR -withcounts]
+[USAGE]    kamrat mask -idxdir STR -fasta STR [-reverse -outfmt STR -outpath STR -counts STR]
 
 [OPTION]    -h,-help         Print the helper
             -idxdir STR      Indexing folder by KaMRaT index, mandatory
             -fasta STR       Sequence fasta file as the mask, mandatory
             -reverse         Reverse mask, to select the k-mers in sequence fasta file [false]
+			-outfmt STR      Output format, STR can be tab or bin [tab]
+							     tab will output the final count table
+							     bin will output a binary file, to be taken by the -with option of other modules
             -outpath STR     Path to extension results
                                  if not provided, output to screen
-            -withcounts      Output sample count vectors [false]
+            -counts STR      STR can be int or float [int], only works if -outfmt tab
+								 int will round the count values to nearest integers
+								 float will output the values in decimals
 ```
 
 ### KaMRaT merge: extend k-mers into contigs
 ```text
-[USAGE]    kamrat merge -idxdir STR -overlap MAX-MIN [-with STR1[:STR2] -interv STR[:FLOAT] -min-nbkmer INT -outpath STR -withcounts STR]
+[USAGE]    kamrat merge -idxdir STR -overlap MAX-MIN [-with STR1[:STR2] -interv STR[:FLOAT] -min-nbkmer INT -outfmt STR -outpath STR -counts STR1[:STR2]]
 
 [OPTION]    -h,-help               Print the helper
             -idxdir STR            Indexing folder by KaMRaT index, mandatory
@@ -117,10 +118,20 @@ apptainer exec kamrat <CMD> -help
                                        can be one of {none, pearson, spearman, mac}
                                        the threshold may follow a ':' symbol
             -min-nbkmer INT        Minimal length of extended contigs [0]
+            -outfmt STR            Output format, STR can be tab, fa, or bin [tab]
+									   tab will output the final count table
+									   fa will output a fasta file containing sequences without counts
+									   bin will output a binary file, to be taken by the -with option of other modules
             -outpath STR           Path to extension results
                                        if not provided, output to screen
-            -withcounts STR        Output sample count vectors, STR can be one of [mean, median]
-                                       if not provided, output without count vector
+            -counts STR1[:STR2]    How to compute contig counts from k-mer counts, only works if -outfmt tab
+							           STR1 can be rep, mean, or median [rep]
+								           rep uses the representative k-mer count for the contig (see rep-mode in -with
+								           mean computes mean counts among all composite k-mers for each sample
+								           median computes median counts among all composite k-mers for each sample
+									   STR2 can be int or float [int]
+										   int will round the count values to nearest integers
+										   float will output the values in decimals
 ```
 
 Three intervention methods are available for choice:
@@ -132,7 +143,7 @@ The threshold controlling these distances can be given between [0, 1], where 0 i
 	
 ### KaMRaT score: score features by classification performance, statistical significance, correlation, or variability
 ```text
-[USAGE]    kamrat score -idxdir STR -count-mode STR -scoreby STR -design STR [-with STR1[:STR2] -seltop NUM -outpath STR -withcounts]
+[USAGE]    kamrat score -idxdir STR -scoreby STR -design STR [-with STR1[:STR2] -seltop NUM -outfmt STR -outpath STR -counts STR]
 
 [OPTION]    -h,-help             Print the helper
             -idxdir STR          Indexing folder by KaMRaT index, mandatory
@@ -165,9 +176,15 @@ The threshold controlling these distances can be given between [0, 1], where 0 i
                                      if NUM > 1, number of top features to select (should be integer)
                                      if 0 < NUM <= 1, ratio of top features to select
                                      if absent or NUM <= 0, output all features
+            -outfmt STR          Output format, STR can be tab, fa, or bin [tab]
+									 tab will output the final count table
+									 fa will output a fasta file containing sequences without counts
+									 bin will output a binary file, to be taken by the -with option of other modules
             -outpath STR         Path to scoring result
                                      if not provided, output to screen
-            -withcounts          Output sample count vectors [false]
+            -counts STR          STR can be int or float [int], only works if -outfmt tab
+					                 int will round the count values to nearest integers
+					                 float will output the values in decimals
 
 [NOTE]      For scoring methods lrc, nbc, and svm, a univariate CV fold number (nfold) can be provided
                 if nfold = 0, leave-one-out cross-validation
@@ -183,7 +200,7 @@ KaMRaT score has an alias as KaMRaT rank, which share the same usage as describe
 
 ### KaMRaT query: query sequences
 ```text
-[USAGE]    kamrat query -idxdir STR -fasta STR -toquery STR [-withabsent -outpath STR]
+[USAGE]    kamrat query -idxdir STR -fasta STR -toquery STR [-withabsent -outpath STR -counts]
 
 [OPTION]    -h,-help         Print the helper
             -idxdir STR      Indexing folder by KaMRaT index, mandatory
@@ -194,4 +211,7 @@ KaMRaT score has an alias as KaMRaT rank, which share the same usage as describe
             -withabsent      Output also absent queries (count vector all 0) [default: false]
             -outpath STR     Path to extension results
                                  if not provided, output to screen
+            -counts STR      STR can be int or float [int], only works if -outfmt tab
+					             int will round the count values to nearest integers
+					             float will output the values in decimals
 ```
