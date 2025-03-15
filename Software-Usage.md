@@ -86,15 +86,15 @@ apptainer exec kamrat <CMD> -help
 
 ### KaMRaT mask: mask k-mers from matrix
 ```text
-[USAGE]    kamrat mask -idxdir STR -fasta STR [-reverse -outfmt STR -outpath STR -counts STR]
+[USAGE]    kamrat mask -idxdir STR [-seq2sel STR -seq2sup STR] [-outfmt STR -outpath STR -counts STR]
 
 [OPTION]    -h,-help         Print the helper
             -idxdir STR      Indexing folder by KaMRaT index, mandatory
-            -fasta STR       Sequence fasta file as the mask, mandatory
-            -reverse         Reverse mask, to select the k-mers in sequence fasta file [false]
-			-outfmt STR      Output format, STR can be tab or bin [tab]
-							     tab will output the final count table
-							     bin will output a binary file, to be taken by the -with option of other modules
+            -seq2sel STR     Sequence fasta file to select, mandatory if -seq2sup not provided.
+            -seq2sup STR     Sequence fastq file to suppress, mandatory if -seq2sel not provided.
+            -outfmt STR      Output format, STR can be tab or bin [tab]
+			         tab will output the final count table
+				 bin will output a binary file, to be taken by the -with option of other modules
             -outpath STR     Path to extension results
                                  if not provided, output to screen
             -counts STR      STR can be int or float [int], only works if -outfmt tab
