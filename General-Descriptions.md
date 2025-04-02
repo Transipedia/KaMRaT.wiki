@@ -51,11 +51,12 @@ For other modules, three types output formats are allowed, as indicated by the `
 For count matrix output, the values are normalised values (if applied in the `index` module). Also, values are rounded to the nearest integers by default. Please set the `-counts` argument to obtain the decimal values.
 
 ## 5. Latest Release Notes
-The current release of KaMRaT is `v1.1.1`.
+The current release of KaMRaT is v1.2. Compared to its previous release, v1.1, it introduces several new characteristics:
 
-Compare to the previous release `v1.1.0`, this release has:
-- Fixed a bug in companion script: `revCompFastq.pl` line 39 should be `if($i % 4 == 3)`.
-- Added a check if the selected k-mer length is no longer than 31nt in the `index` module.
-- Added `python3-pip` for snakemake installation.
+- Each module of filter, merge and score now supports outputting a fasta file containing selected/merged sequences.
+- The output tables of all modules filter, mask, merge, score and query now output the count table with values being rounted to the nearest integers. The decimal values can be output by setting -counts argument.
+- The index module now allows a normalisation factor base too large or too small, instead of throwing an exception, it puts a warning.
+- The mask module now allows simultaneously indicating sequences to select and suppress.
+- Updated license.
 
 For previous releases, please refer to [here](https://github.com/Transipedia/KaMRaT/releases).
